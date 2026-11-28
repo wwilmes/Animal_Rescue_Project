@@ -17,7 +17,7 @@ public class Project02AnimalRescue {
 		System.out.println("Prior animal count: " + center.getAnimalCount());
 		System.out.println("Rescue Center Name: "+ center.getRescueName());
 		
-		Animal animal0 = new Animal ("Rio", "Bird", .07, .02);
+		Animal animal0 = new Animal ("Rio", "Bird", .07, .2);
 		Animal animal1 = new Animal ("Oliver", "Cat", 12.5, 1.0);
 		Animal animal2 = new Animal ("Stella", "Dog", 50.0, 3.0);
 		
@@ -26,7 +26,8 @@ public class Project02AnimalRescue {
 		center.addAnimal(animal2);
 		System.out.println("Animal count after adding animals: "+center.getAnimalCount());
 		center.displayAnimalResults();
-		
+		System.out.println("Calculated total weekly food: "+ center.calculateTotalWeeklyFood());
+
 		/*
 		System.out.println("Name: " + animal1.getName());
 		System.out.println("Species: "+ animal1.getSpecies());
@@ -123,6 +124,15 @@ class RescueCenter{
 		for(int i = 0; i < animalCount; i++) {
 			animals[i].displayAnimalAnalysis();
 		}
+	}
+	public double calculateTotalWeeklyFood()
+	{	
+		double totalWeeklyFood = 0;
+		for(int i= 0; i < animalCount; i++)
+		{
+			totalWeeklyFood= totalWeeklyFood + animals[i].calculateWeeklyFood();
+		}
+		return totalWeeklyFood;
 	}
 	
 }
