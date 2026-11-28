@@ -17,8 +17,8 @@ public class Project02AnimalRescue {
 		System.out.println("Prior animal count: " + center.getAnimalCount());
 		System.out.println("Rescue Center Name: "+ center.getRescueName());
 		
-		Animal animal0 = new Animal ("Rio", "Bird", .07, .2);
-		Animal animal1 = new Animal ("Oliver", "Cat", 12.5, 1.0);
+		Animal animal0 = new Animal ("Rio", "Bird", .07, 2);
+		Animal animal1 = new Animal ("Oliver", "Cat", 12.5, 4.0);
 		Animal animal2 = new Animal ("Stella", "Dog", 50.0, 3.0);
 		
 		center.addAnimal(animal0);
@@ -28,7 +28,8 @@ public class Project02AnimalRescue {
 		center.displayAnimalResults();
 		System.out.println("Calculated total weekly food: "+ center.calculateTotalWeeklyFood());
 		System.out.println("Calculated avg daily food: "+center.calculateAverageDailyFood());
-		
+		double average = center.calculateAverageDailyFood();
+		center.displayAnimalAtOrAboveAverageDailyFood(average);
 		/*
 		System.out.println("Name: " + animal1.getName());
 		System.out.println("Species: "+ animal1.getSpecies());
@@ -140,10 +141,17 @@ class RescueCenter{
 		{
 			totalDailyFood = totalDailyFood + animals[i].getDailyFoodAmount();
 		}
-		double avgDailyFood = totalDailyFood/ animalCount;
-		return avgDailyFood;
+		double average = totalDailyFood/ animalCount;
+		return average;
 	}
-	
-	
+	public void displayAnimalAtOrAboveAverageDailyFood(double average) {
+		for (int i = 0; i < animalCount; i++)
+		{
+			if(animals[i].getDailyFoodAmount() >= average)
+			{
+				System.out.print(animals[i].getName());
+				System.out.printf(": %.2f cups%n", animals[i].getDailyFoodAmount(), animals[i].getDailyFoodAmount());
+			}
+		}
+	}
 }
-
