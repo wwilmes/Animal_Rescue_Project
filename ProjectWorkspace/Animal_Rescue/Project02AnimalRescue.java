@@ -7,6 +7,7 @@ import java.util.Scanner;
  * Name: Wyatt Wilmes
  * Class: CS1050
  * Description: Animal Rescue Center Analysis - Iteration 02
+ * 
  */
 public class Project02AnimalRescue {
 
@@ -102,66 +103,73 @@ public class Project02AnimalRescue {
 		System.out.println("Calculates average daily and total weekly food");
 		System.out.println("Writes rescue information and analysis to a file");
 	}
-		//Test Animal Class and Rescue Class 
-		/*
-		 *Test methods. 
-		 
-		RescueCenter center = new RescueCenter("Testy Test Rescue", 2);
-		System.out.println("Prior animal count: " + center.getAnimalCount());
-		System.out.println("Rescue Center Name: "+ center.getRescueName());
-		
-		Animal animal0 = new Animal ("Rio", "Bird", .07, 2);
-		Animal animal1 = new Animal ("Oliver", "Cat", 12.5, 4.0);
-		Animal animal2 = new Animal ("Stella", "Dog", 50.0, 3.0);
-		
-		center.addAnimal(animal0);
-		center.addAnimal(animal1);
-		center.addAnimal(animal2);
-		System.out.println("Animal count after adding animals: "+center.getAnimalCount());
-		center.displayAnimalResults();
-		System.out.println("Calculated total weekly food: "+ center.calculateTotalWeeklyFood());
-		System.out.println("Calculated avg daily food: "+center.calculateAverageDailyFood());
-		double average = center.calculateAverageDailyFood();
-		center.displayAnimalAtOrAboveAverageDailyFood(average);
-		/*
-		System.out.println("Name: " + animal1.getName());
-		System.out.println("Species: "+ animal1.getSpecies());
-		System.out.println("Weight: "+ animal1.getWeght());
-		System.out.println("Daily Food: "+ animal1.getDailyFoodAmount());
-		System.out.println("Weekly Food: "+ animal1.calculateWeeklyFood());
-		System.out.println("Weight Category: "+ animal1.determineWeightCategory());
-		System.out.println("Animal Analysis for both animals: ");
-		animal1.displayAnimalAnalysis();
-		animal2.displayAnimalAnalysis();
-		*/
 }// end class
+
+/*
+ * Animal class creates our Animal objects that contain the name, species, weight, and daily food amount. 
+ * Assigns the animals a weight class and calculates the weekly food amount. Also contains the animal analysis displaying all the details associated with the animal. 
+ */
 class Animal {
 	private String name;
 	private String species;
 	private double weight;
 	private double dailyFoodAmount;
-	
+	/*
+	 * Purpose: To construct an Animal object with its associated attributes and food amount. 
+	 * Parameters: String name, String species, double weight, double dailyFoodAmount
+	 * Returns:N/A
+	 */
 	public Animal(String name, String species, double weight, double dailyFoodAmount) {
 		this.name = name;
 		this.species = species;
 		this.weight = weight;
 		this.dailyFoodAmount = dailyFoodAmount;	
 	}
+	/*
+	 * Purpose: gets animal name
+	 * Parameters: None
+	 * Returns: string name
+	 */
 	public String getName() {
 		return name;
 	}	
+	/*
+	 * Purpose: gets animals daily food amount
+	 * Parameters: none
+	 * Returns:double dailyFoodAmount
+	 */
 	public double getDailyFoodAmount() {
 		return dailyFoodAmount;
-	}
-	public double getWeght() {
+	}	
+	/*
+	 * Purpose: gets animals weight
+	 * Parameters: none
+	 * Returns: double weight
+	 */
+	public double getWeight() {
 		return weight;
 	}
+	/*
+	 * Purpose: gets animals species
+	 * Parameters: none
+	 * Returns: String species
+	 */
 	public String getSpecies() {
 		return species;
 	}
+	/*
+	 * Purpose: Calculates animals weekly food amount needed. 7 day span
+	 * Parameters: none
+	 * Returns: animals weekly food amount as a double
+	 */
 	public double calculateWeeklyFood() {
 		return dailyFoodAmount* 7;
 	}
+	/*
+	 * Purpose: Determines the animals weight category based off their weight. 
+	 * Parameters: none
+	 * Returns: String weightCategory
+	 */
 	public String determineWeightCategory() {
 		String weightCategory = "";
 		
@@ -179,6 +187,11 @@ class Animal {
 		}
 		return weightCategory;
 	}
+	/*
+	 * Purpose: Displays animal summary of all information per animal. Includes; name, species, weight, weight category, daily food and weekly food amount in cups
+	 * Parameters: nones
+	 * Returns: Void
+	 */
 	public void displayAnimalAnalysis() {
 		System.out.println("Animal Name: "+ name);
 		System.out.println("Species: "+ species);
@@ -189,22 +202,45 @@ class Animal {
 		System.out.println("----------------------------------------");
 	}
 }//end Class
+
+/*
+ * 
+ */
 class RescueCenter{
 	private String rescueName;
 	private Animal[] animals;
 	private int animalCount;
-	
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public RescueCenter(String rescueName, int maxAnimals) {
 		this.rescueName = rescueName;
 		this.animals = new Animal[maxAnimals];
 		this.animalCount = 0;
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public String getRescueName() {
 		return rescueName;
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public int getAnimalCount() {
 		return animalCount;
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public void addAnimal(Animal newAnimal) {
 		if (animalCount < animals.length) {
 			animals[animalCount] = newAnimal;
@@ -213,6 +249,11 @@ class RescueCenter{
 			System.out.println("****Error: "+ rescueName +" Full!!!**** " + newAnimal.getName() + " the " + newAnimal.getSpecies() + " Not added");
 		}
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public void displayAnimalResults() {
 		System.out.println("\n========== "+ rescueName + " Summary ==========");
 		System.out.println(" ");
@@ -223,6 +264,11 @@ class RescueCenter{
 			animals[i].displayAnimalAnalysis();
 		}
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public double calculateTotalWeeklyFood(){	
 		double totalWeeklyFood = 0;
 		for(int i= 0; i < animalCount; i++)
@@ -231,6 +277,11 @@ class RescueCenter{
 		}
 		return totalWeeklyFood;
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public double calculateAverageDailyFood() {
 		double totalDailyFood = 0;
 		for (int i = 0; i < animalCount; i++)
@@ -240,6 +291,11 @@ class RescueCenter{
 		double average = totalDailyFood/ animalCount;
 		return average;
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
 		System.out.println("Animals at or above the average daily food amount: ");
 		for (int i = 0; i < animalCount; i++)
@@ -251,6 +307,11 @@ class RescueCenter{
 			}
 		}
 	}
+	/*
+	 * Purpose: 
+	 * Parameters:
+	 * Returns:
+	 */
 	public void writeAnimalsToFile(String fileName) throws FileNotFoundException {
 		File outputFile = new File (fileName);
 		PrintWriter fileWriter = new PrintWriter(outputFile);
