@@ -1,0 +1,3 @@
+Luna Dog 20.0 1.5
+Pip Bird 0.8 0.1
+Rex Dog 100.0 3.0
