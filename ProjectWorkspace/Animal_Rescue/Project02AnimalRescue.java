@@ -187,6 +187,7 @@ class Animal {
 		System.out.println("Weight Category: "+ determineWeightCategory());
 		System.out.printf("Daily Food: %.2f cups\n", dailyFoodAmount);
 		System.out.printf("Weekly food amount: %.2f cups\n", calculateWeeklyFood());
+		System.out.println("----------------------------------------");
 	}
 }//end Class
 class RescueCenter{
@@ -255,4 +256,4 @@ class RescueCenter{
 		fileWriter.close();
 		System.out.println("Data written to file: " + outputFile.getAbsolutePath());
 	}
-}
+}//end class
