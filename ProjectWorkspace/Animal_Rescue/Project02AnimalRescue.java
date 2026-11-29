@@ -180,7 +180,6 @@ class Animal {
 		return weightCategory;
 	}
 	public void displayAnimalAnalysis() {
-		System.out.println("=====Animal Summary=====");
 		System.out.println("Animal Name: "+ name);
 		System.out.println("Species: "+ species);
 		System.out.printf("Weight: %.2f lbs\n", weight);
