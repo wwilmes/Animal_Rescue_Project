@@ -211,10 +211,15 @@ class RescueCenter{
 			animals[animalCount] = newAnimal;
 			animalCount++;
 		} else {
-			System.out.println("****Error: Rescue Full!!!**** " + newAnimal.getName() + " the " + newAnimal.getSpecies() + " Not added");
+			System.out.println("****Error: "+ rescueName +" Full!!!**** " + newAnimal.getName() + " the " + newAnimal.getSpecies() + " Not added");
 		}
 	}
 	public void displayAnimalResults() {
+		System.out.println("\n========== "+ rescueName + " Summary ==========");
+		System.out.println(" ");
+		System.out.println("Rescue Name: " + rescueName);
+		System.out.println("Maximum number of animals: "+ animals.length);
+		System.out.println("Current number of animals: "+ animalCount + "\n");  
 		for(int i = 0; i < animalCount; i++) {
 			animals[i].displayAnimalAnalysis();
 		}
@@ -254,6 +259,6 @@ class RescueCenter{
 			fileWriter.println(animals[i].getName()+" "+ animals[i].getSpecies()+ " " + animals[i].getWeght()+ " "+ animals[i].getDailyFoodAmount());
 		}
 		fileWriter.close();
-		System.out.println("Data written to file: " + outputFile.getAbsolutePath());
+		System.out.println("Results written to file: " + outputFile.getAbsolutePath());
 	}
 }//end class
