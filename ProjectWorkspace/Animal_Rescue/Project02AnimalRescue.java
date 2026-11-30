@@ -7,7 +7,7 @@ import java.util.Scanner;
  * Name: Wyatt Wilmes
  * Class: CS1050
  * Description: Animal Rescue Center Analysis - Iteration 02
- * 
+ * Github link: https://github.com/wwilmes/Animal_Rescue_Project
  */
 public class Project02AnimalRescue {
 
@@ -317,19 +317,20 @@ class RescueCenter {
 	}
 
 	/**
-	 * Purpose: Writes the animals to their rescue centers file 
+	 * Purpose: Writes the rescue center summary, animal details and food analysis to their rescue centers file. Prints absolute path of file. 
 	 * @param fileName the name of the output text file
 	 * @return Void
 	 */
 	public void writeAnimalsToFile(String fileName) throws FileNotFoundException {
 		File outputFile = new File(fileName);
 		PrintWriter fileWriter = new PrintWriter(outputFile);
-		
+		//Writes Rescue summary to file
 		fileWriter.println("\n========== " + rescueName + " Summary ==========");
 		fileWriter.println(" ");
 		fileWriter.println("Rescue Name: "+ rescueName);
 		fileWriter.println("Maximum number of animals: "+ animals.length);
 		fileWriter.println("Current number of animals: "+ animalCount + "\n");
+		//Writes each animal summary to file
 		for (int i = 0; i < animalCount; i++) {
 			fileWriter.println("Animal Name: " + animals[i].getName());
 			fileWriter.println("Species: " + animals[i].getSpecies());
@@ -340,7 +341,7 @@ class RescueCenter {
 			fileWriter.println("----------------------------------------");
 		}
 		double average = calculateAverageDailyFood();
-		
+		//Writes the Rescues food analysis to file
 		fileWriter.println("\n========== " + rescueName + " Food Analysis ==========");
 		fileWriter.println("Total number of animals: " + animalCount);
 		fileWriter.printf("Total weekly food required: %.2f cups%n", calculateTotalWeeklyFood());
@@ -356,5 +357,4 @@ class RescueCenter {
 		fileWriter.close();
 		System.out.println("Results written to file: " + outputFile.getAbsolutePath());
 	}
-	
 }// end class
