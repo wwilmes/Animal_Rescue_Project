@@ -1,5 +1,51 @@
-Oliver Cat 20.0 2.0
-Stella Dog 55.5 4.0
-Sully Dog 105.0 6.5
-Lucy Dog 10.0 1.5
-Cayenne Lizard 1.5 0.5
+
+========== Happy Tails Rescue Summary ==========
+ 
+Rescue Name: Happy Tails Rescue
+Maximum number of animals: 5
+Current number of animals: 5
+
+Animal Name: Oliver
+Species: Cat
+Weight: 20.0 lbs
+Weight Category: Medium
+Daily Food: 2.00 cups
+Weekly food amount: 14.00 cups
+----------------------------------------
+Animal Name: Stella
+Species: Dog
+Weight: 55.5 lbs
+Weight Category: Large
+Daily Food: 4.00 cups
+Weekly food amount: 28.00 cups
+----------------------------------------
+Animal Name: Sully
+Species: Dog
+Weight: 105.0 lbs
+Weight Category: Extra Large
+Daily Food: 6.50 cups
+Weekly food amount: 45.50 cups
+----------------------------------------
+Animal Name: Lucy
+Species: Dog
+Weight: 10.0 lbs
+Weight Category: Small
+Daily Food: 1.50 cups
+Weekly food amount: 10.50 cups
+----------------------------------------
+Animal Name: Cayenne
+Species: Lizard
+Weight: 1.5 lbs
+Weight Category: Small
+Daily Food: 0.50 cups
+Weekly food amount: 3.50 cups
+----------------------------------------
+
+========== Happy Tails Rescue Food Analysis ==========
+Total number of animals: 5
+Total weekly food required: 101.50 cups
+Average daily food amount: 2.90 cups
+Animals at or above the average daily food amount: 
+Stella: 4.00 cups
+Sully: 6.50 cups
+========================================

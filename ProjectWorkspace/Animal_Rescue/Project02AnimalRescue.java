@@ -193,7 +193,7 @@ class Animal {
 	public void displayAnimalAnalysis() {
 		System.out.println("Animal Name: " + name);
 		System.out.println("Species: " + species);
-		System.out.printf("Weight: %.2f lbs\n", weight);
+		System.out.printf("Weight: %.1f lbs\n", weight);
 		System.out.println("Weight Category: " + determineWeightCategory());
 		System.out.printf("Daily Food: %.2f cups\n", dailyFoodAmount);
 		System.out.printf("Weekly food amount: %.2f cups\n", calculateWeeklyFood());
@@ -324,11 +324,37 @@ class RescueCenter {
 	public void writeAnimalsToFile(String fileName) throws FileNotFoundException {
 		File outputFile = new File(fileName);
 		PrintWriter fileWriter = new PrintWriter(outputFile);
+		
+		fileWriter.println("\n========== " + rescueName + " Summary ==========");
+		fileWriter.println(" ");
+		fileWriter.println("Rescue Name: "+ rescueName);
+		fileWriter.println("Maximum number of animals: "+ animals.length);
+		fileWriter.println("Current number of animals: "+ animalCount + "\n");
 		for (int i = 0; i < animalCount; i++) {
-			fileWriter.println(animals[i].getName() + " " + animals[i].getSpecies() + " " + animals[i].getWeight() + " "
-					+ animals[i].getDailyFoodAmount());
+			fileWriter.println("Animal Name: " + animals[i].getName());
+			fileWriter.println("Species: " + animals[i].getSpecies());
+			fileWriter.printf("Weight: %.1f lbs%n", animals[i].getWeight());
+			fileWriter.println("Weight Category: " + animals[i].determineWeightCategory());
+			fileWriter.printf("Daily Food: %.2f cups%n", animals[i].getDailyFoodAmount());
+			fileWriter.printf("Weekly food amount: %.2f cups%n", animals[i].calculateWeeklyFood());
+			fileWriter.println("----------------------------------------");
 		}
+		double average = calculateAverageDailyFood();
+		
+		fileWriter.println("\n========== " + rescueName + " Food Analysis ==========");
+		fileWriter.println("Total number of animals: " + animalCount);
+		fileWriter.printf("Total weekly food required: %.2f cups%n", calculateTotalWeeklyFood());
+		fileWriter.printf("Average daily food amount: %.2f cups%n", average);
+		fileWriter.println("Animals at or above the average daily food amount: ");
+		for (int i = 0; i < animalCount; i++) {
+			if (animals[i].getDailyFoodAmount() >= average) {
+				fileWriter.print(animals[i].getName());
+				fileWriter.printf(": %.2f cups%n", animals[i].getDailyFoodAmount());
+			}
+		}
+		fileWriter.println("========================================");
 		fileWriter.close();
 		System.out.println("Results written to file: " + outputFile.getAbsolutePath());
 	}
+	
 }// end class
